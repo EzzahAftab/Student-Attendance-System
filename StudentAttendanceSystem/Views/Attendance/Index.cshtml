@@ -1,0 +1,52 @@
+﻿@{
+    var classes = ViewBag.Classes as List<StudentAttendanceSystem.Models.Class>;
+    int? selectedClassId = ViewBag.SelectedClassId as int?;
+    string selectedDate = ViewBag.SelectedDate as string;
+}
+
+<h2 class="text-center mb-4" style="color:#DA8359;">Attendance Records</h2>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <label for="classId" class="form-label fw-semibold" style="color:#A5B68D;">Select Class:</label>
+        <select id="classId" name="classId" class="form-select">
+            <option value="">-- All Classes --</option>
+            @foreach (var cls in classes)
+            {
+                <option value="@cls.ClassId" @(cls.ClassId == selectedClassId ? "selected" : "")>@cls.ClassName</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label for="date" class="form-label fw-semibold" style="color:#A5B68D;">Select Date:</label>
+        <input type="date" id="date" name="date" value="@selectedDate" class="form-control" />
+    </div>
+    <div class="col-md-4 align-self-end">
+        <button type="submit" class="btn" style="background-color:#DA8359; color:#fff;">Filter</button>
+        <a href="@Url.Action("Index")" class="btn btn-secondary ms-2">Clear</a>
+    </div>
+</form>
+
+<table class="table table-bordered text-center shadow-sm" style="background-color:#FCFAEE;">
+    <thead style="background-color:#A5B68D;" class="text-light">
+        <tr>
+            <th>Student</th>
+            <th>Class</th>
+            <th>Date</th>
+            <th>Present</th>
+          
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Student.Name</td>
+                <td>@item.Class.ClassName</td>
+                <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                <td>@(item.IsPresent ? "Yes" : "No")</td>
+               
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,46 @@
+﻿@model IEnumerable<StudentAttendanceSystem.Models.Class>
+
+@{
+    ViewBag.Title = "Classes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center fw-semibold mb-4" style="color: #DA8359;">Classes List</h2>
+
+<p class="text-center">
+    <a href="@Url.Action("Create")"
+       class="btn"
+       style="background-color: #A5B68D; color: white; font-weight: 500; box-shadow: 0 3px 6px rgba(165, 182, 141, 0.4);">
+        ➕ Add New Class
+    </a>
+</p>
+
+<table class="table shadow-sm" style="background-color: #FCFAEE; border-radius: 8px; overflow: hidden;">
+    <thead style="background-color: #DA8359; color: #FCFAEE;">
+        <tr>
+            <th>Class Name</th>
+            <th>Students Count</th>
+            <th style="width: 220px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cls in Model)
+        {
+            <tr style="border-bottom: 1px solid #ECDFCC;">
+                <td>@cls.ClassName</td>
+                <td>
+                    @(cls.StudentClasses?.Count() ?? 0)
+                </td>
+                <td>
+                    <a class="btn btn-sm me-1"
+                       style="background-color: #A5B68D; color: white; font-weight: 500;"
+                       href="@Url.Action("Edit", new { id = cls.ClassId })">Edit</a>
+
+                    <a class="btn btn-sm"
+                       style="background-color: #DA8359; color: white; font-weight: 500;"
+                       href="@Url.Action("Delete", new { id = cls.ClassId })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

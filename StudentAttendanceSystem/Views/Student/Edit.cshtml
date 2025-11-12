@@ -1,0 +1,60 @@
+﻿@model StudentAttendanceSystem.Models.Student
+
+@{
+    ViewBag.Title = "Edit Student";
+}
+
+<h2 class="text-center fw-semibold mb-4" style="color: #DA8359;">Edit Student</h2>
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success text-center fw-semibold" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger text-center fw-semibold" role="alert">
+        @TempData["ErrorMessage"]
+    </div>
+}
+@Html.ValidationSummary(true, "", new { @class = "text-danger text-center fw-bold" })
+
+
+
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="p-4 rounded shadow-sm" style="background-color: #FCFAEE;">
+        @Html.HiddenFor(m => m.StudentId)
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.RegistrationNumber, new { @class = "form-label fw-bold", style = "color: #A5B68D;" })
+            @Html.TextBoxFor(m => m.RegistrationNumber, new { @class = "form-control", placeholder = "Enter registration number" })
+            @Html.ValidationMessageFor(m => m.RegistrationNumber, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Name, new { @class = "form-label fw-bold", style = "color: #A5B68D;" })
+            @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "Enter student name" })
+            @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.Label("Classes", new { @class = "form-label fw-bold", style = "color: #A5B68D;" })
+            @Html.ListBox("ClassIds", ViewBag.ClassIds as MultiSelectList, new { @class = "form-select", size = 5 })
+            @Html.ValidationMessage("ClassIds", "", new { @class = "text-danger" })
+        </div>
+
+
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn" style="background-color: #DA8359; color: white; font-weight: 500;">
+                Save
+            </button>
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                Back
+            </a>
+        </div>
+    </div>
+}

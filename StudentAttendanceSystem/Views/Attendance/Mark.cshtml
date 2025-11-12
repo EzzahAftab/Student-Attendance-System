@@ -1,0 +1,113 @@
+﻿@{
+    ViewBag.Title = "Mark Attendance";
+    var classes = ViewBag.Classes as List<StudentAttendanceSystem.Models.Class>;
+    var students = ViewBag.Students as List<StudentAttendanceSystem.Models.Student>;
+    var selectedClass = ViewBag.SelectedClass as StudentAttendanceSystem.Models.Class;
+    int selectedClassId = ViewBag.SelectedClassId != null ? (int)ViewBag.SelectedClassId : 0;
+}
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success text-center" role="alert" style="background-color: #D4EDDA; color: #155724; border-radius: 5px; padding: 10px; margin-bottom: 20px;">
+        @ViewBag.Message
+    </div>
+}
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger text-center" role="alert" style="background-color: #F8D7DA; color: #721C24; border-radius: 5px; padding: 10px; margin-bottom: 20px;">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+<div class="text-end mb-3">
+    <a href="@Url.Action("Index", "Attendance")" class="btn btn-outline-secondary" style="font-weight: 500;">
+        View Attendance Records
+    </a>
+</div>
+
+
+
+<h2 class="mb-4 text-center fw-semibold" style="color: #DA8359;">Mark Attendance</h2>
+
+<form method="get" id="classSelectForm" class="mb-4">
+    <label for="classId" class="form-label fw-semibold" style="color: #A5B68D;">Select Class:</label>
+    <select id="classId" name="classId" class="form-select" onchange="document.getElementById('classSelectForm').submit()">
+        <option value="">-- Select Class --</option>
+        @foreach (var cls in classes)
+        {
+            <option value="@cls.ClassId" @(cls.ClassId == selectedClassId ? "selected" : "")>@cls.ClassName</option>
+        }
+    </select>
+</form>
+
+@if (selectedClassId != 0)
+{
+    if (students != null && students.Any())
+    {
+        <form method="post" class="p-4 rounded shadow-sm" style="background-color: #FCFAEE;">
+            <input type="hidden" name="classId" value="@selectedClassId" />
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold" style="color: #A5B68D;">Date:</label>
+                <input type="date" name="date" required class="form-control" style="background-color: #ECDFCC;"
+                       value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle text-center" style="background-color: #ffffff;">
+                    <thead class="text-light" style="background-color: #A5B68D;">
+                        <tr>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Present</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var student in students)
+                        {
+                            <tr>
+                                <td>@student.Name</td>
+                                <td>@(selectedClass != null ? selectedClass.ClassName : "")</td>
+
+
+                                <td>
+                                    <input type="checkbox" id="present_@student.StudentId" name="presentStudentIds" value="@student.StudentId" />
+                                    <label for="present_@student.StudentId"></label>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-end mt-3">
+                <button type="submit" class="btn" style="background-color: #DA8359; color: #ffffff; font-weight: 500;">
+                    Submit Attendance
+                </button>
+            </div>
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-warning text-center" style="background-color: #FFF3CD; color: #856404; border-radius: 5px; padding: 10px; margin-bottom: 20px;">
+            No students enrolled in the selected class.
+        </div>
+    }
+}
+else
+{
+    <p>Please select a class to mark attendance.</p>
+}
+
+<script>
+    const form = document.querySelector("form[method='post']");
+    if (form) {
+        form.addEventListener("submit", function () {
+            const submitBtn = form.querySelector("button[type='submit']");
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Submitting...";
+        });
+    }
+</script>
+

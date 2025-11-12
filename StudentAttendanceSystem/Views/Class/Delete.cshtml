@@ -1,0 +1,42 @@
+﻿@model StudentAttendanceSystem.Models.Class
+
+@{
+    ViewBag.Title = "Delete Class";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4 fw-semibold text-center" style="color: #DA8359;">⚠️ Confirm Delete</h2>
+
+<div class="p-4 rounded shadow-sm" style="background-color: #FCFAEE;">
+    @if (TempData["DeleteError"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["DeleteError"]
+        </div>
+    }
+    <h4 class="text-danger fw-semibold mb-3">Are you sure you want to delete this class?</h4>
+
+    <dl class="row mb-4">
+        <dt class="col-sm-3 fw-bold" style="color: #A5B68D;">Class Name:</dt>
+        <dd class="col-sm-9">@Model.ClassName</dd>
+
+        <dt class="col-sm-3 fw-bold" style="color: #A5B68D;">Students in Class:</dt>
+        <dd class="col-sm-9">@Model.StudentClasses.Count() </dd>
+
+    </dl>
+
+    @using (Html.BeginForm("DeleteConfirmed", "Class", new { id = Model.ClassId }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ClassId)
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn" style="background-color: #DA8359; color: white; font-weight: 500;">
+                Delete
+            </button>
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                Cancel
+            </a>
+        </div>
+    }
+</div>

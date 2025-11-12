@@ -1,0 +1,159 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    var chartData = Html.Raw(ViewBag.ClassCharts);
+}
+
+<h2 class="text-center fw-bold mb-4" style="color: #DA8359;">Dashboard</h2>
+
+<!-- STATISTICS -->
+<div class="d-flex justify-content-center gap-4 mb-4 flex-wrap">
+    <div class="stat-card">
+        <h5>Total Students</h5>
+        <p>@ViewBag.TotalStudents</p>
+    </div>
+    <div class="stat-card">
+        <h5>Total Classes</h5>
+        <p>@ViewBag.TotalClasses</p>
+    </div>
+    <div class="stat-card">
+        <h5>Total Attendance</h5>
+        <p>@ViewBag.TotalAttendance</p>
+    </div>
+</div>
+
+<!-- CHARTS -->
+<div id="charts-container" class="chart-grid">
+    <!-- Canvas elements will be injected by JS -->
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const chartData = @chartData;
+
+    const container = document.getElementById("charts-container");
+
+    chartData.forEach((chart, index) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "chart-card";
+
+        const title = document.createElement("h6");
+        title.textContent = chart.ClassName;
+        wrapper.appendChild(title);
+
+        const canvas = document.createElement("canvas");
+        canvas.id = `chart-${index}`;
+        canvas.width = 300;
+        canvas.height = 200;
+        wrapper.appendChild(canvas);
+
+        container.appendChild(wrapper);
+
+        const ctx = canvas.getContext("2d");
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: chart.ChartData.map(x => x.Name),
+                datasets: [{
+                    label: 'Attendance (%)',
+                    data: chart.ChartData.map(x => x.AttendancePercentage),
+                    borderColor: '#DA8359',
+                    backgroundColor: 'rgba(170, 131, 89, 0.2)',
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#A5B68D',
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: false,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#A5B68D' },
+                        grid: { color: '#ECDFCC' }
+                    },
+                    x: {
+                        ticks: { color: '#A5B68D' },
+                        grid: { color: '#ECDFCC' }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#DA8359',
+                            font: { weight: 'bold' }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+<!-- STYLES -->
+<style>
+    body {
+        background-color: #fefdf6;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .stat-card {
+        background-color: #FCFAEE;
+        border: 2px solid #ECDFCC;
+        color: #A5B68D;
+        padding: 20px 30px;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(165, 182, 141, 0.2);
+        text-align: center;
+        min-width: 200px;
+        transition: transform 0.2s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-card h5 {
+            font-weight: bold;
+            color: #DA8359;
+        }
+
+        .stat-card p {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+    .chart-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        padding: 0 20px 40px;
+        justify-items: center;
+    }
+
+    .chart-card {
+        background-color: #FCFAEE;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(165, 182, 141, 0.3);
+        text-align: center;
+        width: 320px;
+    }
+
+        .chart-card h6 {
+            font-size: 1rem;
+            color: #DA8359;
+            margin-bottom: 10px;
+        }
+
+    canvas {
+        display: block;
+        margin: 0 auto;
+        width: 300px !important;
+        height: 200px !important;
+    }
+</style>

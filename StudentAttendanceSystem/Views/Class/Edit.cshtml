@@ -1,0 +1,31 @@
+﻿@model StudentAttendanceSystem.Models.Class
+
+@{
+    ViewBag.Title = "Edit Class";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center fw-semibold mb-4" style="color: #DA8359;">Edit Class</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="p-4 rounded shadow-sm" style="background-color: #FCFAEE;">
+        @Html.HiddenFor(m => m.ClassId)
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.ClassName, new { @class = "form-label fw-bold", style = "color: #A5B68D;" })
+            @Html.TextBoxFor(m => m.ClassName, new { @class = "form-control", placeholder = "Enter class name" })
+            @Html.ValidationMessageFor(m => m.ClassName, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn" style="background-color: #DA8359; color: white; font-weight: 500;">
+                Save
+            </button>
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                Back
+            </a>
+        </div>
+    </div>
+}

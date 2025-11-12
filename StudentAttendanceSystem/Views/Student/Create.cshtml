@@ -1,0 +1,77 @@
+﻿@model StudentAttendanceSystem.Models.Student
+
+@{
+    ViewBag.Title = "Add New Student";
+}
+
+<h2 class="mb-4 text-center fw-semibold" style="color: #A5B68D;">👨‍🎓 Add New Student</h2>
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success text-center fw-semibold" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger text-center fw-semibold" role="alert">
+        @TempData["ErrorMessage"]
+    </div>
+}
+@Html.ValidationSummary(true, "", new { @class = "text-danger text-center fw-bold" })
+
+
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="p-4 rounded shadow-sm" style="background-color: #FCFAEE;">
+
+        @* General model-level errors like duplicate RollNumber *@
+        @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Name, new { @class = "form-label fw-semibold", style = "color: #DA8359;" })
+            @Html.TextBoxFor(m => m.Name, new
+            {
+                @class = "form-control",
+                placeholder = "Enter student name",
+                style = "background-color: #ECDFCC;"
+            })
+            @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.RegistrationNumber, new { @class = "form-label fw-semibold", style = "color: #DA8359;" })
+            @Html.TextBoxFor(m => m.RegistrationNumber, new
+            {
+                @class = "form-control",
+                placeholder = "Enter registration number",
+                style = "background-color: #ECDFCC;"
+            })
+            @Html.ValidationMessageFor(m => m.RegistrationNumber, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.Label("Classes", new { @class = "form-label fw-semibold", style = "color: #DA8359;" })
+            @Html.ListBox("ClassIds", ViewBag.ClassIds as MultiSelectList, new
+            {
+                @class = "form-control",
+                style = "background-color: #ECDFCC;",
+                size = "5" // Optional: shows multiple rows
+            })
+            @Html.ValidationMessage("ClassIds", "", new { @class = "text-danger" })
+        </div>
+
+
+        <div class="d-flex justify-content-between mt-4">
+            <button type="submit" class="btn" style="background-color: #A5B68D; color: #fff; font-weight: 500;">
+                ✅ Create
+            </button>
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                ↩️ Back
+            </a>
+        </div>
+    </div>
+}
